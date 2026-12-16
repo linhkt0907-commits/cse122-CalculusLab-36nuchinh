@@ -145,7 +145,7 @@
       box.querySelectorAll('[data-approve]').forEach((b) => b.addEventListener('click', () => setStatus(Number(b.dataset.approve), 'active')));
       box.querySelectorAll('[data-reject]').forEach((b) => b.addEventListener('click', () => setStatus(Number(b.dataset.reject), 'rejected')));
     }
-
+hahaha
     async function setStatus(id, status) {
       const u = users.find((x) => x.id === id);
       await Api.update('users', id, { status });
