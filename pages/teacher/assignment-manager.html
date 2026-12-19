@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài tập &amp; đề · CalculusLab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="assignment-manager">
+  <div id="topbar"></div>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Giảng viên · Đánh giá</p>
+          <h1>Bài tập &amp; đề kiểm tra</h1>
+          <p>Quản lý bài tập, ngân hàng đề, hạn nộp và trạng thái giao bài.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="createBtn">+ Tạo bài tập</button>
+      </div>
+
+      <div class="grid grid-4" id="statCards">
+        <div class="skeleton card-sk"></div><div class="skeleton card-sk"></div>
+        <div class="skeleton card-sk"></div><div class="skeleton card-sk"></div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-head">
+          <h3>Danh sách bài tập</h3>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <input class="input" id="search" type="search" placeholder="Tìm bài tập..." aria-label="Tìm bài tập">
+            </div>
+            <select class="select" id="fType" style="min-width:130px">
+              <option value="all">Mọi loại</option>
+              <option value="trac_nghiem">Trắc nghiệm</option>
+              <option value="tu_luan">Tự luận</option>
+            </select>
+            <select class="select" id="fStatus" style="min-width:130px">
+              <option value="all">Mọi trạng thái</option>
+              <option value="open">Đang mở</option>
+              <option value="draft">Bản nháp</option>
+              <option value="closed">Đã đóng</option>
+            </select>
+          </div>
+        </div>
+        <div id="tableBox"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal tạo/sửa -->
+  <div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalTitle">Tạo bài tập</h3>
+        <button class="icon-btn" type="button" data-close="formModal" aria-label="Đóng">✕</button></div>
+      <div class="modal-body">
+        <div class="field" id="fTitle">
+          <label for="aTitle">Tiêu đề</label>
+          <input class="input" id="aTitle" placeholder="VD: Bài tập đạo hàm hàm hợp">
+          <span class="error-text">Tiêu đề tối thiểu 5 ký tự.</span>
+        </div>
+        <div class="grid grid-2" style="gap:.8rem">
+          <div class="field">
+            <label for="aType">Loại bài</label>
+            <select class="select" id="aType">
+              <option value="trac_nghiem">Trắc nghiệm</option>
+              <option value="tu_luan">Tự luận</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aDifficulty">Độ khó</label>
+            <select class="select" id="aDifficulty">
+              <option value="de">Dễ</option>
+              <option value="trung_binh">Trung bình</option>
+              <option value="kho">Khó</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-2" style="gap:.8rem">
+          <div class="field" id="fDue">
+            <label for="aDue">Hạn nộp</label>
+            <input class="input" id="aDue" type="date">
+            <span class="error-text">Chọn hạn nộp.</span>
+          </div>
+          <div class="field">
+            <label for="aStatus">Trạng thái</label>
+            <select class="select" id="aStatus">
+              <option value="draft">Bản nháp</option>
+              <option value="open">Giao ngay</option>
+              <option value="closed">Đã đóng</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="aLesson">Gắn với bài giảng</label>
+          <select class="select" id="aLesson"></select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="formModal">Hủy</button>
+        <button class="btn btn-primary" type="button" id="modalSave">Lưu bài tập</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
