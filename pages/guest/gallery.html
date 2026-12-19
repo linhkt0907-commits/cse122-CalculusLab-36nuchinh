@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery đồ thị · CalculusLab</title>
+   <base href="../../">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  
+</head>
+<body data-page="gallery">
+  <div id="topbar"></div>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Học liệu mẫu · Công khai</p>
+          <h1>Gallery đồ thị</h1>
+          <p>Bộ sưu tập đồ thị minh hoạ. Bấm vào một thẻ để mở đồ thị tương tác: kéo tiếp điểm, bật miền tích phân và tổng Riemann.</p>
+        </div>
+        <div class="row" id="topicFilter">
+          <button class="chip active" data-topic="all" type="button">Tất cả</button>
+          <button class="chip" data-topic="Đa thức" type="button">Đa thức</button>
+          <button class="chip" data-topic="Lượng giác" type="button">Lượng giác</button>
+          <button class="chip" data-topic="Hàm mũ" type="button">Hàm mũ</button>
+        </div>
+      </div>
+
+      <div class="grid grid-auto" id="galleryList">
+        <div class="skeleton card-sk"></div>
+        <div class="skeleton card-sk"></div>
+        <div class="skeleton card-sk"></div>
+        <div class="skeleton card-sk"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal đồ thị tương tác -->
+  <div class="modal-backdrop" id="graphModal" role="dialog" aria-modal="true" aria-labelledby="graphModalTitle">
+    <div class="modal wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="graphModalTitle">Đồ thị tương tác</h3>
+          <p class="small muted" id="graphModalSub" style="margin:0"></p>
+        </div>
+        <button class="icon-btn" type="button" data-close="graphModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="split">
+          <div>
+            <div class="graph-wrap" style="aspect-ratio:16/10">
+              <canvas id="galleryCanvas"></canvas>
+              <div class="graph-tooltip">x = 0, f(x) = 0</div>
+            </div>
+            <div class="graph-legend mt-2">
+              <span class="legend-item"><span class="legend-swatch"></span> y = f(x)</span>
+              <span class="legend-item"><span class="legend-swatch gold"></span> Tiếp tuyến</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:rgba(14,116,144,.5)"></span> Tổng Riemann</span>
+            </div>
+            <div class="formula-readout mt-2" id="graphReadout"></div>
+          </div>
+
+          <div>
+            <div class="control-row">
+              <div class="ctl-head"><span>Tiếp điểm x₀</span><output id="outX0">1</output></div>
+              <input type="range" id="ctlX0" min="-6" max="6" step="0.1" value="1">
+            </div>
+            <label class="check" style="margin-bottom:.7rem">
+              <input type="checkbox" id="ctlTangent" checked> Hiện tiếp tuyến
+            </label>
+            <label class="check" style="margin-bottom:.7rem">
+              <input type="checkbox" id="ctlArea"> Tô miền tích phân
+            </label>
+            <label class="check" style="margin-bottom:.7rem">
+              <input type="checkbox" id="ctlRiemann"> Tổng Riemann
+            </label>
+            <div class="control-row">
+              <div class="ctl-head"><span>Số hình chữ nhật n</span><output id="outN">8</output></div>
+              <input type="range" id="ctlN" min="1" max="60" step="1" value="8">
+            </div>
+            <div class="control-row">
+              <div class="ctl-head"><span>Khoảng [a, b]</span><output id="outAB">-1.5 → 1.5</output></div>
+              <input type="range" id="ctlA" min="-6" max="0" step="0.1" value="-1.5">
+            </div>
+            <p class="hint">Tăng n để thấy tổng Riemann tiến sát giá trị tích phân chính xác.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="graphModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  
+</body>
+</html>

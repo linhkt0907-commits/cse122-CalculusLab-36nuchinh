@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài giảng · CalculusLab</title>
+  <base href="../../">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+ 
+</head>
+<body data-page="lesson-view">
+  <div id="topbar"></div>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+
+    <main>
+      <div id="loading" class="container" style="padding-top:1rem">
+        <div class="skeleton" style="height:26px;width:40%;margin-bottom:1rem"></div>
+        <div class="skeleton" style="height:14px;width:70%;margin-bottom:.6rem"></div>
+        <div class="skeleton" style="height:220px"></div>
+      </div>
+
+      <div id="content" class="hidden">
+        <div class="row-between" style="margin-bottom:1rem">
+          <div>
+            <p class="small muted" id="crumb" style="margin:0 0 .3rem"></p>
+            <h1 id="lessonTitle" style="margin:0"></h1>
+            <div class="qmeta mt-1" id="lessonMeta"></div>
+          </div>
+          <div class="row">
+            <a class="btn btn-sm" href="courses.html">← Đề cương</a>
+          </div>
+        </div>
+
+        <div class="lesson-layout">
+          <article class="card">
+            <div class="card-body lesson-body" id="lessonBody"></div>
+            <div class="card-foot row-between">
+              <button class="btn btn-primary btn-sm" type="button" id="doneBtn"></button>
+              <div class="row">
+                <button class="btn btn-sm" type="button" id="prevBtn">← Bài trước</button>
+                <button class="btn btn-sm" type="button" id="nextBtn">Bài sau →</button>
+              </div>
+            </div>
+          </article>
+
+          <aside class="stack" style="position:sticky;top:84px">
+            <div class="card card-pad">
+              <div class="row-between"><h3 style="margin:0">Tiến độ khóa học</h3><span class="badge badge-brand" id="progPct">0%</span></div>
+              <div class="progress mt-2"><span id="progBar" style="width:0%"></span></div>
+              <p class="small muted mt-1" id="progText" style="margin:0"></p>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>Nội dung khóa</h3></div>
+              <div class="card-body" id="outline"></div>
+            </div>
+
+            <div class="card card-pad">
+              <h3 style="margin-top:0">Ghi chú của bạn</h3>
+              <textarea class="textarea" id="noteBox" placeholder="Ghi lại ý chính, chỗ chưa hiểu..." style="min-height:90px"></textarea>
+              <button class="btn btn-sm btn-block mt-1" type="button" id="saveNote">Lưu ghi chú</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+ 
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcard công thức · CalculusLab</title>
+   <base href="../../">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+ 
+</head>
+<body data-page="flashcards">
+  <div id="topbar"></div>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Điểm nhấn sáng tạo · Flashcard</p>
+          <h1>Thẻ công thức Giải tích</h1>
+          <p>Lật thẻ để xem đáp án và ví dụ. Đánh dấu “Đã thuộc” để theo dõi tiến bộ ôn tập.</p>
+        </div>
+        <div class="row">
+          <span class="badge badge-ok" id="knownBadge">Đã thuộc 0/0</span>
+        </div>
+      </div>
+
+      <div class="row" id="tagFilter" style="margin-bottom:.4rem"></div>
+
+      <div class="split" id="deckLayout" style="max-width:1000px">
+        <div>
+          <div class="deck">
+            <div class="flip-card" id="flipCard" tabindex="0" role="button" aria-label="Bấm để lật thẻ">
+              <div class="flip-inner">
+                <div class="flip-face">
+                  <span class="face-tag" id="frontTag">Đạo hàm</span>
+                  <div class="face-formula" id="frontText">—</div>
+                  <p class="muted small" style="margin:0">Bấm vào thẻ (hoặc phím Space) để xem đáp án</p>
+                </div>
+                <div class="flip-face back">
+                  <span class="face-tag">Đáp án &amp; ví dụ</span>
+                  <div class="face-formula" id="backText" style="color:var(--brand)">—</div>
+                  <p class="face-text" id="backExample"></p>
+                </div>
+              </div>
+            </div>
+            <p class="flip-hint" id="deckPos">Thẻ 1/10</p>
+          </div>
+
+          <div class="row" style="justify-content:center">
+            <button class="btn btn-sm" type="button" id="prevCard">← Trước</button>
+            <button class="btn btn-sm" type="button" id="flipBtn">Lật thẻ</button>
+            <button class="btn btn-sm" type="button" id="nextCard">Sau →</button>
+          </div>
+          <div class="row mt-2" style="justify-content:center">
+            <button class="btn btn-sm" type="button" id="reviewBtn">↻ Ôn lại sau</button>
+            <button class="btn btn-sm btn-primary" type="button" id="knownBtn">✓ Đã thuộc</button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card card-pad">
+            <h3 style="margin-top:0">Tiến độ ôn tập</h3>
+            <div class="progress mt-1"><span id="knownBar" style="width:0%"></span></div>
+            <p class="small muted mt-1" id="knownText" style="margin:0">0/10 thẻ đã thuộc</p>
+            <button class="btn btn-sm btn-block mt-2" type="button" id="resetDeck">Đặt lại tiến độ</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Câu đố nhanh</h3><span class="badge badge-brand">1 câu</span></div>
+            <div class="card-body" id="quizBox"></div>
+          </div>
+
+          <div class="alert alert-info">
+            <span id="tipIcon"></span>
+            <div class="small">Mẹo: dùng phím <kbd>Space</kbd> để lật, <kbd>←</kbd> <kbd>→</kbd> để chuyển thẻ.</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Làm bài kiểm tra · CalculusLab</title>
+   <base href="../../">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+ 
+</head>
+<body data-page="exam-taking">
+  <div id="topbar"></div>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Kiểm tra kiến thức</p>
+          <h1 id="examTitle">Đang tải đề...</h1>
+          <p id="examSub">Vui lòng chờ trong giây lát.</p>
+        </div>
+        <div class="row">
+          <span class="exam-timer" id="timer"><span id="timerIcon"></span> <span id="timerText">--:--</span></span>
+          <button class="btn btn-primary" type="button" id="submitTop" disabled>Nộp bài</button>
+        </div>
+      </div>
+
+      <div id="examLoading" class="stack" style="max-width:1000px">
+        <div class="skeleton card-sk"></div>
+      </div>
+
+      <div id="examArea" class="hidden" style="max-width:1000px">
+        <div class="split" style="grid-template-columns:minmax(0,1fr) 280px">
+          <div class="card" id="questionCard"></div>
+          <div class="stack" style="position:sticky;top:84px">
+            <div class="card card-pad">
+              <h3 style="margin-top:0">Danh sách câu</h3>
+              <div class="qnav mt-2" id="qnav"></div>
+              <div class="small muted mt-2" style="display:grid;gap:.3rem">
+                <span><span class="badge badge-ok" style="min-width:74px">Đã trả lời</span></span>
+                <span><span class="badge badge-muted" style="min-width:74px">Chưa trả lời</span></span>
+              </div>
+            </div>
+            <div class="card card-pad">
+              <div class="row-between"><span class="small muted">Đã trả lời</span><strong id="answeredCount">0/0</strong></div>
+              <div class="progress mt-1"><span id="answeredBar" style="width:0%"></span></div>
+              <button class="btn btn-primary btn-block mt-2" type="button" id="submitSide">Nộp bài</button>
+              <button class="btn btn-ghost btn-block mt-1 btn-sm" type="button" id="quitBtn">Thoát bài thi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultArea" class="hidden" style="max-width:900px"></div>
+    </main>
+  </div>
+
+  <!-- Modal xác nhận nộp -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head"><h3>Nộp bài kiểm tra?</h3>
+        <button class="icon-btn" type="button" data-close="confirmModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="confirmBody"></div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="confirmModal">Làm tiếp</button>
+        <button class="btn btn-primary" type="button" id="confirmSubmit">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+ 
+</body>
+</html>

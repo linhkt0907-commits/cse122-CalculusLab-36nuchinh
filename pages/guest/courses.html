@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khóa học · CalculusLab</title>
+  <base href="../../">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+</head>
+<body data-page="courses">
+  <div id="topbar"></div>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Giáo trình số</p>
+          <h1>Khóa học</h1>
+          <p>Chọn khóa phù hợp, xem đề cương (syllabus) và đăng ký tham gia.</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input class="input" id="searchInput" type="search" placeholder="Tìm theo tên hoặc mã khóa..." aria-label="Tìm khóa học">
+          </div>
+          <div class="row" id="statusFilter">
+            <button class="chip active" data-filter="all" type="button">Tất cả</button>
+            <button class="chip" data-filter="active" type="button">Đang mở</button>
+            <button class="chip" data-filter="archived" type="button">Lưu trữ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="courseList" class="grid grid-auto">
+        <div class="skeleton card-sk"></div>
+        <div class="skeleton card-sk"></div>
+        <div class="skeleton card-sk"></div>
+      </div>
+      <p class="small muted mt-2" id="countLine"></p>
+    </div>
+  </main>
+
+  <!-- Modal đề cương -->
+  <div class="modal-backdrop" id="syllabusModal" role="dialog" aria-modal="true" aria-labelledby="syllabusTitle">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3 id="syllabusTitle">Đề cương khóa học</h3>
+        <button class="icon-btn" type="button" data-close="syllabusModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="syllabusBody"></div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="syllabusModal">Đóng</button>
+        <button class="btn btn-primary" type="button" id="enrollBtn">Đăng ký khóa học</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+ 
+</body>
+</html>
