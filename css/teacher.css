@@ -1,0 +1,48 @@
+/* ============================================================
+   CalculusLab – CSS RIÊNG cho màn hình GIẢNG VIÊN (teacher.css)
+   Trang dùng: lesson-editor.html, assignment-manager.html,
+   grading.html, question-bank.html, class-stats.html
+   Nạp SAU style.css và TRƯỚC responsive.css:
+     <link rel="stylesheet" href="css/style.css">
+     <link rel="stylesheet" href="css/teacher.css">
+     <link rel="stylesheet" href="css/responsive.css">
+   Phần riêng của giảng viên (các thành phần chung như thẻ, bảng,
+   biểu mẫu, modal, KPI, biểu đồ... đã nằm trong style.css).
+   ============================================================ */
+
+/* ---------- 1. Đồ thị xem trước & bảng đọc công thức (trang soạn bài giảng) ---------- */
+.graph-wrap { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+.graph-wrap canvas { display: block; width: 100%; height: 100%; }
+.graph-tooltip {
+  position: absolute; top: 10px; left: 10px;
+  padding: .3rem .6rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  color: var(--surface);
+  font-size: .74rem; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0; transition: opacity .15s;
+  white-space: nowrap;
+}
+.graph-tooltip.show { opacity: 1; }
+.formula-readout {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  padding: .7rem .9rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px dashed var(--line-2);
+  font-family: var(--fm);
+  font-size: .95rem;
+}
+
+/* ---------- 2. Nhãn thông tin câu hỏi (qmeta – dùng ở soạn bài giảng) ---------- */
+.qmeta { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: .8rem; color: var(--muted); }
+
+/* ---------- 3. Khối bài làm & dòng chọn bài nộp (trang chấm bài) ---------- */
+.quote-box {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+  padding: .9rem 1rem; font-size: .9rem; line-height: 1.65; white-space: pre-wrap;
+}
+.li-click.sel { background: var(--grad-soft); box-shadow: inset 3px 0 0 var(--brand); }
+.li-click.sel h4 { color: var(--brand); }
