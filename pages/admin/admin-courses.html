@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khóa học &amp; chương · CalculusLab</title>
+  <base href="../../">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="admin-courses">
+  <div id="topbar"></div>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Quản trị · Đào tạo</p>
+          <h1>Khóa học &amp; chương</h1>
+          <p>Quản lý khóa học, cấu trúc chương và trạng thái mở/lưu trữ.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="createBtn">+ Thêm khóa học</button>
+      </div>
+
+      <div class="row mb-2" id="tabs">
+        <button class="chip active" type="button" data-tab="all">Tất cả</button>
+        <button class="chip" type="button" data-tab="active">Đang mở</button>
+        <button class="chip" type="button" data-tab="archived">Lưu trữ</button>
+      </div>
+
+      <div id="courseList"><div class="skeleton card-sk" style="height:180px"></div></div>
+    </main>
+  </div>
+
+  <!-- Modal khóa học -->
+  <div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalTitle">Thêm khóa học</h3>
+        <button class="icon-btn" type="button" data-close="formModal" aria-label="Đóng">✕</button></div>
+      <div class="modal-body">
+        <div class="field" id="fTitle">
+          <label for="cTitle">Tên khóa học</label>
+          <input class="input" id="cTitle" placeholder="VD: Giải tích 3">
+          <span class="error-text">Tên tối thiểu 5 ký tự.</span>
+        </div>
+        <div class="grid grid-2" style="gap:.8rem">
+          <div class="field" id="fCode">
+            <label for="cCode">Mã môn</label>
+            <input class="input" id="cCode" placeholder="VD: MAT103">
+            <span class="error-text">Nhập mã môn.</span>
+          </div>
+          <div class="field">
+            <label for="cSemester">Học kỳ</label>
+            <input class="input" id="cSemester" placeholder="Học kỳ I · 2026–2027">
+          </div>
+        </div>
+        <div class="field mb-2">
+          <label for="cDesc">Mô tả</label>
+          <textarea class="textarea" id="cDesc" rows="3" placeholder="Tóm tắt nội dung khóa học..."></textarea>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="cStatus">Trạng thái</label>
+          <select class="select" id="cStatus">
+            <option value="active">Đang mở</option>
+            <option value="archived">Lưu trữ</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="formModal">Hủy</button>
+        <button class="btn btn-primary" type="button" id="modalSave">Lưu khóa học</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal chương -->
+  <div class="modal-backdrop" id="chapterModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head"><h3 id="chapterTitle">Chương</h3>
+        <button class="icon-btn" type="button" data-close="chapterModal" aria-label="Đóng">✕</button></div>
+      <div class="modal-body">
+        <div id="chapterList"></div>
+        <div class="divider"></div>
+        <div class="row">
+          <input class="input" id="newChapter" placeholder="Tên chương mới..." style="flex:1">
+          <button class="btn btn-primary btn-sm" type="button" id="addChapterBtn">Thêm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

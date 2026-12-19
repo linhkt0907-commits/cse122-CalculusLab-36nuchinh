@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý tài khoản · CalculusLab</title>
+  <base href="../../">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="admin-users">
+  <div id="topbar"></div>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Quản trị · Người dùng</p>
+          <h1>Quản lý tài khoản</h1>
+          <p>Duyệt đăng ký, phân quyền, khóa/mở tài khoản sinh viên và giảng viên.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="createBtn">+ Thêm tài khoản</button>
+      </div>
+
+      <div class="row mb-2" id="tabs">
+        <button class="chip active" type="button" data-tab="all">Tất cả <span id="cAll"></span></button>
+        <button class="chip" type="button" data-tab="pending">Chờ duyệt <span id="cPending"></span></button>
+        <button class="chip" type="button" data-tab="active">Hoạt động</button>
+        <button class="chip" type="button" data-tab="locked">Đã khóa</button>
+        <button class="chip" type="button" data-tab="rejected">Từ chối</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Danh sách</h3>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <input class="input" id="search" type="search" placeholder="Tìm tên, email, mã số..." aria-label="Tìm tài khoản">
+            </div>
+            <select class="select" id="fRole" style="min-width:140px">
+              <option value="all">Mọi vai trò</option>
+              <option value="student">Sinh viên</option>
+              <option value="teacher">Giảng viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+        </div>
+        <div id="userBox"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal thêm/sửa tài khoản -->
+  <div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalTitle">Thêm tài khoản</h3>
+        <button class="icon-btn" type="button" data-close="formModal" aria-label="Đóng">✕</button></div>
+      <div class="modal-body">
+        <div class="field" id="fName">
+          <label for="uName">Họ tên</label>
+          <input class="input" id="uName" placeholder="VD: Nguyễn Văn A">
+          <span class="error-text">Họ tên tối thiểu 3 ký tự.</span>
+        </div>
+        <div class="field" id="fEmail">
+          <label for="uEmail">Email</label>
+          <input class="input" id="uEmail" type="email" placeholder="ten@calculuslab.edu.vn">
+          <span class="error-text" id="emailError">Email không hợp lệ.</span>
+        </div>
+        <div class="grid grid-2" style="gap:.8rem">
+          <div class="field">
+            <label for="uRole">Vai trò</label>
+            <select class="select" id="uRole">
+              <option value="student">Sinh viên</option>
+              <option value="teacher">Giảng viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div class="field" id="fCode">
+            <label for="uCode">Mã số</label>
+            <input class="input" id="uCode" placeholder="VD: 2551100099">
+            <span class="error-text">Nhập mã số.</span>
+          </div>
+        </div>
+        <div class="field" id="fPassword">
+          <label for="uPassword">Mật khẩu ban đầu</label>
+          <input class="input" id="uPassword" type="text" value="123456">
+          <span class="error-text">Mật khẩu tối thiểu 6 ký tự.</span>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="uStatus">Trạng thái</label>
+          <select class="select" id="uStatus">
+            <option value="active">Đang hoạt động</option>
+            <option value="pending">Chờ duyệt</option>
+            <option value="locked">Đã khóa</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="formModal">Hủy</button>
+        <button class="btn btn-primary" type="button" id="modalSave">Lưu tài khoản</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
