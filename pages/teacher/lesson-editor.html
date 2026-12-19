@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soạn bài giảng · CalculusLab</title>
+  <base href="../../">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="lesson-editor">
+  <div id="topbar"></div>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Giảng viên · Học liệu</p>
+          <h1>Soạn bài giảng</h1>
+          <p>Viết nội dung, nhúng đồ thị tương tác và xuất bản cho sinh viên.</p>
+        </div>
+        <button class="btn btn-sm" type="button" id="newBtn">+ Soạn bài mới</button>
+      </div>
+
+      <div class="split" style="max-width:1120px">
+        <div class="stack">
+          <div class="card">
+            <div class="card-head">
+              <h3 id="formTitle">Tạo bài giảng mới</h3>
+              <span class="badge badge-muted" id="modeBadge">Tạo mới</span>
+            </div>
+            <div class="card-body">
+              <div class="field" id="fTitle">
+                <label for="title">Tiêu đề bài giảng</label>
+                <input class="input" id="title" placeholder="VD: Đạo hàm của hàm hợp">
+                <span class="error-text">Tiêu đề tối thiểu 5 ký tự.</span>
+              </div>
+              <div class="grid grid-2" style="gap:.8rem">
+                <div class="field">
+                  <label for="chapter">Chương</label>
+                  <select class="select" id="chapter"></select>
+                </div>
+                <div class="field">
+                  <label for="status">Trạng thái</label>
+                  <select class="select" id="status">
+                    <option value="draft">Bản nháp</option>
+                    <option value="published">Xuất bản</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="summary">Mô tả ngắn</label>
+                <input class="input" id="summary" placeholder="1 câu tóm tắt nội dung bài">
+              </div>
+              <div class="field">
+                <label for="body">Nội dung bài giảng</label>
+                <textarea class="textarea" id="body" placeholder="Nhập đoạn văn giải thích (demo rút gọn 1 khối văn bản)."></textarea>
+                <span class="hint">Bản demo lưu 1 khối văn bản; khối công thức và đồ thị được bật bên dưới.</span>
+              </div>
+              <div class="card card-pad" style="background:var(--surface-2)">
+                <label class="check" style="font-weight:650">
+                  <input type="checkbox" id="hasGraph"> Nhúng đồ thị tương tác vào bài
+                </label>
+                <div class="field mt-2" id="graphField" style="margin-bottom:0">
+                  <label for="graphFn">Hàm số minh hoạ</label>
+                  <select class="select" id="graphFn">
+                    <option value="sin">f(x) = sin x</option>
+                    <option value="quadratic">f(x) = x²</option>
+                    <option value="cubic">f(x) = x³ − 3x</option>
+                    <option value="exp">f(x) = eˣ</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row mt-3">
+                <button class="btn btn-primary" type="button" id="saveBtn">Lưu bài giảng</button>
+                <button class="btn" type="button" id="cancelBtn">Hủy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Danh sách bài giảng</h3>
+              <div class="toolbar">
+                <select class="select" id="filterStatus" style="min-width:130px">
+                  <option value="all">Mọi trạng thái</option>
+                  <option value="published">Đã xuất bản</option>
+                  <option value="draft">Bản nháp</option>
+                </select>
+              </div>
+            </div>
+            <div id="lessonTable"></div>
+          </div>
+        </div>
+
+        <div class="card" style="position:sticky;top:84px">
+          <div class="card-head"><h3>Xem trước</h3><span class="badge badge-brand">Trực tiếp</span></div>
+          <div class="card-body">
+            <h3 id="previewTitle" style="margin-bottom:.2rem">Tiêu đề bài giảng</h3>
+            <div class="qmeta" id="previewMeta"><span class="badge badge-muted">Chưa chọn chương</span></div>
+            <p class="small muted mt-2" id="previewSummary">Mô tả ngắn sẽ hiện ở đây.</p>
+            <div class="graph-wrap" id="previewGraphWrap" style="aspect-ratio:16/10">
+              <canvas id="previewCanvas"></canvas>
+              <div class="graph-tooltip">x = 0, f(x) = 0</div>
+            </div>
+            <div class="formula-readout mt-2" id="previewReadout"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
