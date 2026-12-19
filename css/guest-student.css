@@ -1,0 +1,252 @@
+
+
+/* ---------- 1. Trang chủ (hero / landing / footer) ---------- */
+.hero { position: relative; overflow: hidden; padding: 3.4rem 0 2.6rem; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 2.4rem; align-items: center; }
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.35rem); letter-spacing: -.035em; line-height: 1.08; }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { font-size: 1.06rem; color: var(--ink-2); max-width: 46ch; }
+.hero-cta { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.hero-note { display: flex; align-items: center; gap: .5rem; margin-top: 1.4rem; font-size: .82rem; color: var(--muted); }
+.hero-visual { position: relative; }
+.hero-canvas {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  display: block;
+}
+.float-glyph {
+  position: absolute;
+  font-family: var(--fm);
+  font-size: 1.6rem;
+  color: var(--brand);
+  opacity: .18;
+  animation: floaty 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-16px) rotate(3deg); }
+}
+.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.2rem; }
+.stat-box { padding: 1rem 1.2rem; border-radius: var(--radius); border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.stat-box strong { display: block; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.stat-box span { font-size: .78rem; color: var(--muted); font-weight: 600; }
+.section { padding: 2.6rem 0; }
+.section-head { max-width: 60ch; margin-bottom: 1.6rem; }
+.section-head p { color: var(--muted); margin: 0; }
+.feature-card { display: grid; gap: .6rem; padding: 1.3rem; height: 100%; }
+.feature-ic {
+  width: 46px; height: 46px; border-radius: 13px;
+  display: grid; place-items: center;
+  background: var(--grad-soft); color: var(--brand);
+  font-size: 1.3rem;
+}
+.feature-card h3 { margin: .2rem 0 0; }
+.feature-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+.feature-card .link-more { font-size: .85rem; font-weight: 700; margin-top: auto; }
+.cta-band {
+  border-radius: 22px;
+  background: var(--grad);
+  color: #fff;
+  padding: 2.2rem 1.8rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap;
+  box-shadow: var(--shadow-lg);
+}
+.cta-band h2 { color: #fff; }
+.cta-band p { color: rgba(255, 255, 255, .82); margin: .2rem 0 0; }
+.cta-band .btn { background: #fff; color: #312e81; border-color: transparent; }
+.cta-band .btn:hover { background: #eef2ff; }
+.footer { border-top: 1px solid var(--line); padding: 2rem 0; margin-top: 2rem; color: var(--muted); font-size: .85rem; }
+.footer-grid { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.footer a { color: var(--ink-2); }
+
+/* ---------- 2. Đồ thị (Graph) ---------- */
+.graph-wrap { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+.graph-wrap canvas { display: block; width: 100%; height: 100%; }
+.graph-tooltip {
+  position: absolute; top: 10px; left: 10px;
+  padding: .3rem .6rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  color: var(--surface);
+  font-size: .74rem; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0; transition: opacity .15s;
+  white-space: nowrap;
+}
+.graph-tooltip.show { opacity: 1; }
+.graph-legend { display: flex; gap: .9rem; flex-wrap: wrap; font-size: .76rem; color: var(--muted); font-weight: 600; }
+.legend-item { display: inline-flex; align-items: center; gap: .35rem; }
+.legend-swatch { width: 14px; height: 3px; border-radius: 2px; background: var(--brand); }
+.legend-swatch.gold { background: var(--gold); }
+.legend-swatch.teal { background: var(--accent); }
+.legend-swatch.dash { background: repeating-linear-gradient(90deg, var(--gold) 0 4px, transparent 4px 7px); }
+.control-row { display: grid; gap: .25rem; margin-bottom: .85rem; }
+.control-row .ctl-head { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 600; color: var(--ink-2); }
+.control-row output { font-family: var(--mono); font-size: .76rem; color: var(--brand); font-weight: 700; }
+.formula-readout {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  padding: .7rem .9rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px dashed var(--line-2);
+  font-family: var(--fm);
+  font-size: .95rem;
+}
+
+/* ---------- 3. Bài giảng (Lesson) ---------- */
+.lesson-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1.4rem; align-items: start; }
+.lesson-body { font-size: .96rem; }
+.lesson-body h2 { margin-top: 1.6rem; }
+.lesson-body p { color: var(--ink-2); }
+.callout {
+  border-radius: var(--radius-sm);
+  padding: .9rem 1.1rem;
+  background: var(--grad-soft);
+  border: 1px solid color-mix(in srgb, var(--brand-3) 40%, transparent);
+  font-size: .9rem;
+}
+.outline-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.outline-list a {
+  display: flex; align-items: center; gap: .55rem;
+  padding: .45rem .6rem;
+  border-radius: 8px;
+  font-size: .85rem;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.outline-list a:hover { background: var(--surface-2); text-decoration: none; }
+.outline-list a.current { background: var(--grad-soft); color: var(--brand); font-weight: 700; }
+.outline-list .idx { font-size: .7rem; font-weight: 700; color: var(--muted); min-width: 1.4rem; }
+.lesson-nav { display: flex; justify-content: space-between; gap: .8rem; margin-top: 1.6rem; }
+
+/* ---------- 4. Luyện tập / từng bước / đáp án (Practice / steps) ---------- */
+.step-list { display: grid; gap: .6rem; }
+.step {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: .8rem;
+  padding: .85rem .95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  opacity: .45; transition: .25s;
+}
+.step.revealed { opacity: 1; }
+.step.current { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(99, 102, 241, .16); }
+.step-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface-2); color: var(--muted);
+  font-size: .8rem; font-weight: 800;
+}
+.step.current .step-num { background: var(--brand); color: #fff; }
+.step.done .step-num { background: rgba(4, 120, 87, .15); color: var(--ok); }
+.step h4 { margin: 0 0 .2rem; font-size: .9rem; }
+.step p { margin: 0; font-size: .87rem; color: var(--ink-2); }
+.step .formula { margin-top: .5rem; font-size: .92rem; padding: .45rem .7rem; }
+.step-controls { display: flex; align-items: center; gap: .6rem; }
+.step-dots { display: flex; gap: .35rem; }
+.step-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+.step-dots span.on { background: var(--brand); }
+.option-list { display: grid; gap: .55rem; }
+.option {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .7rem .9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: .9rem;
+  transition: .15s;
+}
+.option:hover { border-color: var(--brand-2); background: var(--surface-2); }
+.option.selected { border-color: var(--brand); background: var(--grad-soft); }
+.option.correct { border-color: var(--ok); background: rgba(4, 120, 87, .09); }
+.option.wrong { border-color: var(--danger); background: rgba(185, 28, 28, .07); }
+.option .opt-key {
+  width: 26px; height: 26px; border-radius: 8px; flex: none;
+  display: grid; place-items: center;
+  background: var(--surface-2); font-weight: 700; font-size: .78rem; color: var(--ink-2);
+}
+.option.selected .opt-key { background: var(--brand); color: #fff; }
+.qmeta { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: .8rem; color: var(--muted); }
+
+/* ---------- 5. Làm bài kiểm tra (Exam) ---------- */
+.exam-timer {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem .9rem;
+  border-radius: var(--radius-pill);
+  background: var(--grad-soft); color: var(--brand);
+  font-weight: 800; font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+}
+.exam-timer.low { background: rgba(185, 28, 28, .1); color: var(--danger); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .6; } }
+.qnav { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; }
+.qnav button {
+  aspect-ratio: 1; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface);
+  font: inherit; font-size: .82rem; font-weight: 700; color: var(--ink-2); cursor: pointer;
+}
+.qnav button.answered { background: rgba(4, 120, 87, .12); border-color: rgba(4, 120, 87, .4); color: var(--ok); }
+.qnav button.flagged { box-shadow: inset 0 0 0 2px var(--gold); }
+.qnav button.current { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* ---------- 6. Flashcard ---------- */
+.deck { display: grid; place-items: center; padding: 1rem 0 1.4rem; perspective: 1400px; }
+.flip-card { width: min(560px, 100%); aspect-ratio: 16 / 10; position: relative; cursor: pointer; }
+.flip-inner { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-style: preserve-3d; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  padding: 1.6rem;
+  display: flex; flex-direction: column; justify-content: center; gap: .6rem;
+  overflow: auto;
+}
+.flip-face.back { transform: rotateY(180deg); background: linear-gradient(160deg, var(--surface), var(--surface-2)); }
+.flip-face .face-tag { font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.flip-face .face-formula { font-family: var(--fm); font-size: clamp(1.4rem, 3.4vw, 2rem); color: var(--ink); }
+.flip-face .face-text { font-size: .92rem; color: var(--ink-2); }
+.flip-hint { font-size: .75rem; color: var(--muted); text-align: center; margin-top: .7rem; }
+
+/* ---------- 7. Đăng nhập / đăng ký / quên mật khẩu (Auth) ---------- */
+.auth-shell { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.auth-art {
+  position: relative;
+  overflow: hidden;
+  background: var(--grad);
+  color: #fff;
+  padding: 2.6rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.auth-art .brand { color: #fff; }
+.auth-art .brand-mark { background: rgba(255, 255, 255, .16); box-shadow: none; }
+.auth-art .brand-name small { color: rgba(255, 255, 255, .7); }
+.auth-art h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.2; max-width: 22ch; }
+.auth-art p { color: rgba(255, 255, 255, .82); max-width: 40ch; font-size: .92rem; }
+.auth-art .glyph-bg { position: absolute; inset: 0; pointer-events: none; }
+.auth-art .glyph-bg span { position: absolute; font-family: var(--fm); color: rgba(255, 255, 255, .13); animation: floaty 9s ease-in-out infinite; }
+.auth-form { display: grid; place-items: center; padding: 2.5rem 1.5rem; background: var(--surface); }
+.auth-card { width: min(420px, 100%); }
+.auth-card h1 { font-size: 1.55rem; margin-bottom: .2rem; }
+.demo-accounts { display: grid; gap: .5rem; margin-top: 1.1rem; }
+.demo-account {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .55rem .7rem;
+  border: 1px dashed var(--line-2); border-radius: 10px;
+  background: var(--surface-2);
+  font-size: .8rem; cursor: pointer; text-align: left;
+  color: var(--ink-2); font-family: inherit;
+}
+.demo-account:hover { border-color: var(--brand-2); color: var(--ink); }
+.demo-account strong { display: block; font-size: .82rem; }
+.demo-account span { color: var(--muted); font-size: .74rem; }
