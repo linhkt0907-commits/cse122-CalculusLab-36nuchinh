@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../">
+  <title>Cài đặt · CalculusLab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</head>
+<body data-page="settings">
+  <div id="topbar"></div>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Tài khoản</p>
+          <h1>Cài đặt</h1>
+          <p>Tùy chỉnh giao diện, thông báo và dữ liệu demo.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="card-head"><h3>Giao diện</h3></div>
+          <div class="card-body">
+            <p class="small muted" style="margin-top:0">Chọn chế độ hiển thị phù hợp khi học buổi tối.</p>
+            <div class="row" id="themeChoices">
+              <button class="chip" type="button" data-theme-choice="light">☀️ Sáng</button>
+              <button class="chip" type="button" data-theme-choice="dark">🌙 Tối</button>
+            </div>
+            <div class="divider"></div>
+            <p class="small muted" style="margin:0">Chế độ đã chọn được lưu trên trình duyệt này.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>Thông báo</h3></div>
+          <div class="card-body">
+            <label class="check mb-2">
+              <input type="checkbox" id="prefAssign">
+              <span><strong>Bài tập mới</strong><br><span class="small muted">Nhận thông báo khi giảng viên giao bài.</span></span>
+            </label>
+            <label class="check mb-2">
+              <input type="checkbox" id="prefGrade">
+              <span><strong>Kết quả chấm bài</strong><br><span class="small muted">Báo khi bài nộp được chấm điểm.</span></span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="prefWeekly">
+              <span><strong>Báo cáo tuần</strong><br><span class="small muted">Tóm tắt tiến độ vào mỗi sáng thứ Hai.</span></span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <section class="card mt-3">
+        <div class="card-head"><h3>Dữ liệu demo</h3></div>
+        <div class="card-body">
+          <p class="small muted" style="margin-top:0">Website dùng dữ liệu mẫu lưu trong trình duyệt (localStorage). Bạn có thể đặt lại bất cứ lúc nào.</p>
+          <div class="row">
+            <button class="btn" type="button" id="resetData">Khôi phục dữ liệu mẫu</button>
+            <button class="btn" type="button" id="clearProgress">Xóa tiến độ &amp; ghi chú của tôi</button>
+          </div>
+          <div class="divider"></div>
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <strong style="font-size:.92rem">Phiên đăng nhập</strong>
+              <p class="small muted" style="margin:.1rem 0 0">Thoát khỏi tài khoản hiện tại trên thiết bị này.</p>
+            </div>
+            <button class="btn btn-danger btn-sm" type="button" id="logoutBtn">Đăng xuất</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/modules/settings.js"></script>
+</body>
+</html>
