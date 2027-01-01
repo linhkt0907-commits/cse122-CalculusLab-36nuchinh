@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../../">
   <title>Đăng ký · CalculusLab</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <script src="js/data.js"></script>
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/main.js"></script>
 </head>
 <body data-page="register">
   <div class="auth-shell">
     <aside class="auth-art">
-      <a class="brand" href="index.html">
+      <a class="brand" href="pages/guest/index.html">
         <span class="brand-mark">∫</span>
       </a>
       <div class="glyph-bg" aria-hidden="true">
@@ -75,72 +77,11 @@
           </div>
           <button class="btn btn-primary btn-block btn-lg" type="submit" id="regBtn">Tạo tài khoản</button>
         </form>
-        <p class="small center mt-2">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+        <p class="small center mt-2">Đã có tài khoản? <a href="pages/guest/login.html">Đăng nhập</a></p>
       </div>
     </main>
   </div>
 
-  <script>
-    const form = document.getElementById('regForm');
-    const errBox = document.getElementById('regError');
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const v = (id) => document.getElementById(id).value.trim();
-      const name = v('name'), email = v('email'), code = v('code');
-      const role = document.getElementById('role').value;
-      const pass = document.getElementById('password').value;
-      const confirm = document.getElementById('confirm').value;
-      const agree = document.getElementById('agree').checked;
-
-      const checks = {
-        fName: name.length >= 3,
-        fEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
-        fCode: code.length >= 5,
-        fPass: pass.length >= 6,
-        fConfirm: confirm === pass && confirm.length >= 6,
-        fAgree: agree
-      };
-      let ok = true;
-      Object.entries(checks).forEach(([id, pass_]) => {
-        document.getElementById(id).classList.toggle('invalid', !pass_);
-        if (!pass_) ok = false;
-      });
-      if (!ok) return;
-
-      const db = Store.load();
-      if (db.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
-        errBox.innerHTML = `${icon('alert')}<div>Email này đã được đăng ký. Hãy đăng nhập hoặc dùng email khác.</div>`;
-        errBox.classList.remove('hidden');
-        return;
-      }
-      errBox.classList.add('hidden');
-
-      const btn = document.getElementById('regBtn');
-      btn.disabled = true;
-      btn.textContent = 'Đang tạo tài khoản...';
-      await Api.add('users', {
-        name, email, password: pass, role, code,
-        status: 'pending',
-        joinedAt: new Date().toISOString().slice(0, 10),
-        lastLogin: '—'
-      });
-
-      document.querySelector('.auth-card').innerHTML = `
-        <div class="center">
-          <div class="feature-ic" style="margin:0 auto 1rem">${icon('check')}</div>
-          <h1>Đăng ký thành công</h1>
-          <p class="muted">Tài khoản <strong>${esc(email)}</strong> đã được tạo ở trạng thái
-          <span class="badge badge-warn">Chờ duyệt</span>.</p>
-          <p class="small muted">Quản trị viên sẽ duyệt trong mục Quản lý tài khoản.
-          Sau khi được duyệt, bạn có thể đăng nhập và bắt đầu học.</p>
-          <div class="stack mt-3">
-            <a class="btn btn-primary btn-block" href="login.html">Về trang đăng nhập</a>
-            <a class="btn btn-block" href="index.html">Về trang chủ</a>
-          </div>
-        </div>`;
-      toast('Đã gửi yêu cầu tạo tài khoản.');
-    });
-  </script>
+  <script src="js/modules/guest.js"></script>
 </body>
 </html>
