@@ -1,20 +1,21 @@
-Danh sách kiểm kê màn hình CalculusLab
-STT	Vai trò	    Màn hình	                                        Người phụ trách
-1	Khách	    Trang chủ giới thiệu (index.html)	                Đào Cẩm Như 
-2	Khách	    Danh sách khóa học (courses.html)	            
-3	Khách	    Gallery đồ thị công khai (gallery.html)	 
-4	Sinh viên	Học bài tương tác (lesson-view.html)	
-5	Sinh viên	Làm bài tập (practice.html)	
-6	Sinh viên	Làm đề kiểm tra (exam-taking.html)	
-7	Sinh viên	Bảng điểm và tiến độ (my-progress.html)	
-8	Sinh viên	Thẻ công thức/từ khóa (flashcards.html)	
+# PHÂN CÔNG NHIỆM VỤ NHÓM
 
-9	Giảng viên	Soạn bài giảng (lesson-editor.html)	                Lê Thanh Thảo 
-10	Giảng viên	Quản lý bài tập và đề (assignment-manager.html)	
-11	Giảng viên	Chấm bài (grading.html)	
-12	Giảng viên	Thống kê lớp (class-stats.html)	
-13	Giảng viên	Ngân hàng câu hỏi (question-bank.html)	
+## 1. Phân công theo thành viên
 
-14	Admin	    Quản lý tài khoản (admin-users.html)	            Nguyễn Phạm Khánh Linh 
-15	Admin	    Quản lý khóa học/chương (admin-courses.html)	
-16	Admin	    Bảng điều khiển (admin-dashboard.html)	
+Thành viên | Phần phụ trách | Nhiệm vụ chính
+Đào Cẩm Như|Khách và Sinh viên| Xây dựng giao diện, chức năng dành cho khách và sinh viên; hỗ trợ học tập, luyện tập và kiểmtra. 
+Lê Thanh Thảo|Giảng viên|Xây dựng giao diện và chức năng dành cho giảng viên; quản lý nội dung học tập, bài tập và câu hỏi. 
+Nguyễn Phạm Khánh Linh|Quản trị viên|Xây dựng giao diện và chức năng quản trị; quản lý người dùng, khóa học và thống kê hệthống. 
+
+## 2. Công việc chung
+- Thống nhất giao diện và cấu trúc website.
+- Phối hợp tích hợp các chức năng giữa bốn vai trò.
+- Kiểm tra, sửa lỗi và đảm bảo các chức năng hoạt động thống nhất.
+- Quản lý mã nguồn và cập nhật tiến độ trên GitHub.
+- Chuẩn bị tài liệu và video minh chứng cho dự án.
+
+## 3. Nguyên tắc phối hợp
+- Mỗi thành viên chịu trách nhiệm chính đối với phần được phân công.
+- Các thay đổi mã nguồn được đưa lên nhánh làm việc riêng và gửi Pull Request để xem xét.
+- Tích hợp các phần đã hoàn thiện vào nhánh phát triển chung.
+- Cả nhóm phối hợp kiểm thử trước khi hoàn thiện sản phẩm.
