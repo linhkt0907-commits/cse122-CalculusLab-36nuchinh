@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../../">
+  <title>Trang chủ Quản trị viên · CalculusLab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</head>
+<body data-page="admin-home">
+  <div id="topbar"></div>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <!-- ===== Lời chào theo thời gian thực ===== -->
+      <section class="role-hero" aria-label="Lời chào">
+        <div class="role-hero-main">
+          <div>
+            <p class="eyebrow">Quản trị viên · Tổng quan hệ thống</p>
+            <p class="role-hi" id="greetText">Chào bạn!</p>
+            <h1 class="role-name" id="userName">bạn</h1>
+            <p class="role-intro">
+              Theo dõi nhanh tình trạng tài khoản, khóa học và hoạt động gần đây
+              của toàn hệ thống CalculusLab.
+            </p>
+            <p class="role-date"><span id="dateIcon" aria-hidden="true"></span><span id="todayText">Đang tải ngày…</span></p>
+          </div>
+          <div class="role-hero-mark" aria-hidden="true">Σ</div>
+        </div>
+      </section>
+
+      <!-- ===== Dữ liệu thực tế: KPI, tài khoản, học liệu, hoạt động ===== -->
+      <div id="adminHome" class="stack">
+        <div class="grid grid-4">
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+        </div>
+        <div class="skeleton card-sk"></div>
+      </div>
+
+      <!-- ===== Truy cập nhanh ===== -->
+      <section class="role-section" aria-label="Truy cập nhanh">
+        <div class="role-section-head">
+          <div>
+            <p class="eyebrow">Truy cập nhanh</p>
+            <h2>Chức năng quản trị</h2>
+          </div>
+        </div>
+        <div class="role-quick-grid cols-3">
+          <a class="role-quick-card" href="pages/admin/admin-users.html">
+            <span class="role-quick-ic" data-ic="users" aria-hidden="true"></span>
+            <h3>Quản lý tài khoản</h3>
+            <p>Duyệt, khóa/mở khóa và theo dõi tài khoản người dùng theo vai trò.</p>
+            <span class="role-quick-more">Mở quản lý tài khoản <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+          <a class="role-quick-card" href="pages/admin/admin-courses.html">
+            <span class="role-quick-ic" data-ic="layers" aria-hidden="true"></span>
+            <h3>Khóa học &amp; chương</h3>
+            <p>Quản lý môn học, chương và cấu trúc học liệu toàn hệ thống.</p>
+            <span class="role-quick-more">Quản lý khóa học <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+          <a class="role-quick-card" href="pages/admin/admin-dashboard.html">
+            <span class="role-quick-ic" data-ic="grid" aria-hidden="true"></span>
+            <h3>Bảng điều khiển</h3>
+            <p>Biểu đồ hoạt động theo tuần và các chỉ số tổng hợp của hệ thống.</p>
+            <span class="role-quick-more">Xem bảng điều khiển <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/modules/admin.js"></script>
+</body>
+</html>
