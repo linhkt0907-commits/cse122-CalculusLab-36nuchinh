@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../../">
   <title>Trang chủ Sinh viên · CalculusLab</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/guest-student.css">
-  <script src="js/data.js"></script>
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/main.js"></script>
 </head>
 <body data-page="student-home">
@@ -56,25 +58,25 @@
           </div>
         </div>
         <div class="role-quick-grid">
-          <a class="role-quick-card" href="lesson-view.html">
+          <a class="role-quick-card" href="pages/student/lesson-view.html">
             <span class="role-quick-ic" data-ic="book" aria-hidden="true"></span>
             <h3>Bài giảng</h3>
             <p>Đọc bài giảng có đồ thị tương tác và lời giải từng bước.</p>
             <span class="role-quick-more">Mở bài giảng <span data-ic="arrow" aria-hidden="true"></span></span>
           </a>
-          <a class="role-quick-card" href="practice.html">
+          <a class="role-quick-card" href="pages/student/practice.html">
             <span class="role-quick-ic" data-ic="pen" aria-hidden="true"></span>
             <h3>Luyện tập</h3>
             <p>Làm bài luyện tập trắc nghiệm và tự luận theo từng chủ đề.</p>
             <span class="role-quick-more">Bắt đầu luyện tập <span data-ic="arrow" aria-hidden="true"></span></span>
           </a>
-          <a class="role-quick-card" href="exam-taking.html">
+          <a class="role-quick-card" href="pages/student/exam-taking.html">
             <span class="role-quick-ic" data-ic="clock" aria-hidden="true"></span>
             <h3>Kiểm tra</h3>
             <p>Làm bài kiểm tra có đồng hồ đếm ngược và xem kết quả ngay.</p>
             <span class="role-quick-more">Vào phòng kiểm tra <span data-ic="arrow" aria-hidden="true"></span></span>
           </a>
-          <a class="role-quick-card" href="flashcards.html">
+          <a class="role-quick-card" href="pages/student/flashcards.html">
             <span class="role-quick-ic" data-ic="layers" aria-hidden="true"></span>
             <h3>Flashcard</h3>
             <p>Lật thẻ công thức, đánh dấu đã thuộc và làm câu đố nhanh.</p>
@@ -85,6 +87,6 @@
     </main>
   </div>
 
-  <script src="js/student.js"></script>
+  <script src="js/modules/student.js"></script>
 </body>
 </html>
