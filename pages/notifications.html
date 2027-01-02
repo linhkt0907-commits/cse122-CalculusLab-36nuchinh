@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../">
+  <title>Thông báo · CalculusLab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</head>
+<body data-page="notifications">
+  <div id="topbar"></div>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Tài khoản</p>
+          <h1>Thông báo</h1>
+          <p>Cập nhật bài tập, kết quả chấm bài và thông tin hệ thống.</p>
+        </div>
+        <button class="btn btn-sm" type="button" id="markAll">Đánh dấu tất cả đã đọc</button>
+      </div>
+
+      <div class="row mb-2" id="tabs">
+        <button class="chip active" type="button" data-tab="all">Tất cả</button>
+        <button class="chip" type="button" data-tab="unread">Chưa đọc</button>
+        <button class="chip" type="button" data-tab="read">Đã đọc</button>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden" id="notifCard">
+        <div class="skeleton" style="height:220px"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/modules/notifications.js"></script>
+</body>
+</html>

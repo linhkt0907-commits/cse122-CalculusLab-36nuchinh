@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Khóa học &amp; chương · CalculusLab</title>
   <base href="../../">
+  <title>Khóa học &amp; chương · CalculusLab</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
 </head>
 <body data-page="admin-courses">
   <div id="topbar"></div>
@@ -82,12 +84,57 @@
       <div class="modal-body">
         <div id="chapterList"></div>
         <div class="divider"></div>
-        <div class="row">
-          <input class="input" id="newChapter" placeholder="Tên chương mới..." style="flex:1">
-          <button class="btn btn-primary btn-sm" type="button" id="addChapterBtn">Thêm</button>
+        <div class="field" id="fNewChapter" style="margin-bottom:0">
+          <label for="newChapter">Thêm chương mới</label>
+          <div class="row">
+            <input class="input" id="newChapter" placeholder="Tên chương mới..." style="flex:1">
+            <button class="btn btn-primary btn-sm" type="button" id="addChapterBtn">Thêm</button>
+          </div>
+          <span class="error-text">Tên chương tối thiểu 3 ký tự.</span>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Modal sửa chương -->
+  <div class="modal-backdrop" id="chapterFormModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head"><h3 id="chModalTitle">Sửa chương</h3>
+        <button class="icon-btn" type="button" data-close="chapterFormModal" aria-label="Đóng">✕</button></div>
+      <div class="modal-body">
+        <p class="small muted" id="chContext" style="margin:0 0 .8rem"></p>
+        <div class="field" id="fChTitle">
+          <label for="chTitle">Tên chương</label>
+          <input class="input" id="chTitle" placeholder="VD: Đạo hàm và vi phân">
+          <span class="error-text">Tên chương tối thiểu 3 ký tự.</span>
+        </div>
+        <div class="grid grid-2" style="gap:.8rem">
+          <div class="field" id="fChOrder">
+            <label for="chOrder">Thứ tự trong môn</label>
+            <input class="input" id="chOrder" type="number" min="1" step="1">
+            <span class="error-text">Thứ tự là số nguyên từ 1.</span>
+          </div>
+          <div class="field">
+            <label for="chStatus">Trạng thái</label>
+            <select class="select" id="chStatus">
+              <option value="published">Đang hiển thị</option>
+              <option value="draft">Ẩn (bản nháp)</option>
+              <option value="archived">Lưu trữ (ẩn)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="chDesc">Mô tả chương</label>
+          <textarea class="textarea" id="chDesc" rows="2" placeholder="Tóm tắt ngắn nội dung chương..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="chapterFormModal">Hủy</button>
+        <button class="btn btn-primary" type="button" id="chModalSave">Lưu chương</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/modules/admin.js"></script>
 </body>
 </html>

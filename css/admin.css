@@ -1,5 +1,58 @@
-.media-ic {
-  width: 40px; height: 40px; border-radius: 12px; flex: none;
-  display: grid; place-items: center;
-  background: var(--grad-soft); color: var(--brand);
+/* ============================================================
+   CalculusLab – Giao diện vai trò Quản trị viên
+   Nạp sau style.css cho trang chủ Quản trị viên (admin-home.html).
+   ============================================================ */
+
+body[data-page="admin-home"] {
+  --role-accent: var(--gold);
+  --role-grad: linear-gradient(135deg, #312e81, #b45309);
+  --role-hero-bg: linear-gradient(135deg, rgba(49, 46, 129, .14), rgba(180, 83, 9, .10) 55%, var(--surface) 100%);
+  --role-glow: rgba(251, 191, 36, .22);
+  --role-ic-bg: rgba(180, 83, 9, .13);
+}
+
+html[data-theme="dark"] body[data-page="admin-home"] {
+  --role-hero-bg: linear-gradient(135deg, rgba(99, 102, 241, .20), rgba(245, 158, 11, .12) 55%, var(--surface) 100%);
+  --role-glow: rgba(251, 191, 36, .16);
+  --role-ic-bg: rgba(251, 191, 36, .16);
+}
+
+/* Thống kê tài khoản theo vai trò */
+.adm-metrics { display: grid; gap: 1rem; }
+.adm-metric { display: grid; gap: .4rem; }
+.adm-metric-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.adm-metric-name { display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 700; color: var(--ink); }
+.adm-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.adm-dot.student { background: var(--brand); }
+.adm-dot.teacher { background: var(--accent); }
+.adm-dot.admin { background: var(--gold); }
+.adm-metric-count { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.adm-metric-count small { font-size: .74rem; font-weight: 600; color: var(--muted); margin-left: .25rem; }
+.adm-metric-note { font-size: .78rem; color: var(--muted); }
+.adm-bar-student > span { background: linear-gradient(90deg, #4338ca, #818cf8); }
+.adm-bar-teacher > span { background: linear-gradient(90deg, #0e7490, #22d3ee); }
+.adm-bar-admin > span { background: linear-gradient(90deg, #b45309, #fbbf24); }
+
+/* Thống kê môn học & học liệu */
+.adm-mat { display: grid; gap: .1rem; }
+.adm-mat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .55rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: .88rem;
+}
+.adm-mat-row:last-child { border-bottom: 0; }
+.adm-mat-row span { color: var(--ink-2); }
+.adm-mat-row strong { font-variant-numeric: tabular-nums; }
+.adm-mat-row small { color: var(--muted); font-weight: 500; margin-left: .3rem; }
+
+/* Hoạt động gần đây */
+.adm-act .li-ic { background: rgba(180, 83, 9, .12); color: var(--gold); }
+
+@media (max-width: 520px) {
+  .adm-act { flex-wrap: wrap; }
+  .adm-act .li-time { width: 100%; margin-left: calc(34px + .8rem); }
 }
