@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../../">
+  <title>Trang chủ Giảng viên · CalculusLab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</head>
+<body data-page="teacher-home">
+  <div id="topbar"></div>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <!-- ===== Lời chào theo thời gian thực ===== -->
+      <section class="role-hero" aria-label="Lời chào">
+        <div class="role-hero-main">
+          <div>
+            <p class="eyebrow">Giảng viên · Tổng quan học liệu</p>
+            <p class="role-hi" id="greetText">Chào bạn!</p>
+            <h1 class="role-name" id="userName">bạn</h1>
+            <p class="role-intro">
+              Quản lý học liệu, bài tập và việc chấm bài của bạn trong một nơi:
+              theo dõi số lượng nội dung đã tạo, các bản nháp còn dang dở và cập nhật gần đây.
+            </p>
+            <p class="role-date"><span id="dateIcon" aria-hidden="true"></span><span id="todayText">Đang tải ngày…</span></p>
+          </div>
+          <div class="role-hero-mark" aria-hidden="true">∂</div>
+        </div>
+      </section>
+
+      <!-- ===== Dữ liệu thực tế: KPI học liệu, bản nháp, cập nhật ===== -->
+      <div id="teacherHome" class="stack">
+        <div class="grid grid-3">
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+        </div>
+      </div>
+
+      <!-- ===== Truy cập nhanh ===== -->
+      <section class="role-section" aria-label="Truy cập nhanh">
+        <div class="role-section-head">
+          <div>
+            <p class="eyebrow">Truy cập nhanh</p>
+            <h2>Công cụ giảng dạy của bạn</h2>
+          </div>
+        </div>
+        <div class="role-quick-grid">
+          <a class="role-quick-card" href="pages/teacher/lesson-editor.html">
+            <span class="role-quick-ic" data-ic="edit" aria-hidden="true"></span>
+            <h3>Quản lý bài giảng</h3>
+            <p>Soạn, sửa và xuất bản bài giảng có đồ thị tương tác.</p>
+            <span class="role-quick-more">Mở trình soạn bài <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+          <a class="role-quick-card" href="pages/teacher/assignment-manager.html">
+            <span class="role-quick-ic" data-ic="clip" aria-hidden="true"></span>
+            <h3>Bài tập &amp; kiểm tra</h3>
+            <p>Tạo bài tập, quản lý hạn nộp và trạng thái giao bài.</p>
+            <span class="role-quick-more">Quản lý bài tập <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+          <a class="role-quick-card" href="pages/teacher/question-bank.html">
+            <span class="role-quick-ic" data-ic="layers" aria-hidden="true"></span>
+            <h3>Ngân hàng câu hỏi</h3>
+            <p>Kho câu hỏi trắc nghiệm và tự luận dùng cho bài tập, đề thi.</p>
+            <span class="role-quick-more">Mở ngân hàng câu hỏi <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+          <a class="role-quick-card" href="pages/teacher/grading.html">
+            <span class="role-quick-ic" data-ic="check" aria-hidden="true"></span>
+            <h3>Chấm bài</h3>
+            <p>Chấm điểm và nhận xét bài nộp của sinh viên.</p>
+            <span class="role-quick-more">Vào chấm bài <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/modules/teacher.js"></script>
+</body>
+</html>

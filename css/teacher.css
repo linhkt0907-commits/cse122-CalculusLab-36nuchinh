@@ -1,48 +1,39 @@
 /* ============================================================
-   CalculusLab – CSS RIÊNG cho màn hình GIẢNG VIÊN (teacher.css)
-   Trang dùng: lesson-editor.html, assignment-manager.html,
-   grading.html, question-bank.html, class-stats.html
-   Nạp SAU style.css và TRƯỚC responsive.css:
-     <link rel="stylesheet" href="css/style.css">
-     <link rel="stylesheet" href="css/teacher.css">
-     <link rel="stylesheet" href="css/responsive.css">
-   Phần riêng của giảng viên (các thành phần chung như thẻ, bảng,
-   biểu mẫu, modal, KPI, biểu đồ... đã nằm trong style.css).
+   CalculusLab – Giao diện vai trò Giảng viên
+   Dành cho trang chủ Giảng viên (teacher-home.html).
    ============================================================ */
 
-/* ---------- 1. Đồ thị xem trước & bảng đọc công thức (trang soạn bài giảng) ---------- */
-.graph-wrap { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-.graph-wrap canvas { display: block; width: 100%; height: 100%; }
-.graph-tooltip {
-  position: absolute; top: 10px; left: 10px;
-  padding: .3rem .6rem;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--ink) 88%, transparent);
-  color: var(--surface);
-  font-size: .74rem; font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-  opacity: 0; transition: opacity .15s;
-  white-space: nowrap;
-}
-.graph-tooltip.show { opacity: 1; }
-.formula-readout {
-  display: flex; gap: 1rem; flex-wrap: wrap;
-  padding: .7rem .9rem;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  border: 1px dashed var(--line-2);
-  font-family: var(--fm);
-  font-size: .95rem;
+body[data-page="teacher-home"] {
+  --role-accent: var(--accent);
+  --role-grad: linear-gradient(135deg, #0e7490, #0f766e);
+  --role-hero-bg: linear-gradient(135deg, rgba(14, 116, 144, .14), rgba(15, 118, 110, .09) 55%, var(--surface) 100%);
+  --role-glow: rgba(45, 212, 191, .22);
+  --role-ic-bg: rgba(14, 116, 144, .13);
 }
 
-/* ---------- 2. Nhãn thông tin câu hỏi (qmeta – dùng ở soạn bài giảng) ---------- */
-.qmeta { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: .8rem; color: var(--muted); }
-
-/* ---------- 3. Khối bài làm & dòng chọn bài nộp (trang chấm bài) ---------- */
-.quote-box {
-  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
-  padding: .9rem 1rem; font-size: .9rem; line-height: 1.65; white-space: pre-wrap;
+html[data-theme="dark"] body[data-page="teacher-home"] {
+  --role-hero-bg: linear-gradient(135deg, rgba(14, 165, 183, .20), rgba(45, 212, 191, .10) 55%, var(--surface) 100%);
+  --role-glow: rgba(45, 212, 191, .18);
+  --role-ic-bg: rgba(45, 212, 191, .16);
 }
-.li-click.sel { background: var(--grad-soft); box-shadow: inset 3px 0 0 var(--brand); }
-.li-click.sel h4 { color: var(--brand); }
+
+/* Danh sách nội dung đang soạn / bản nháp */
+.tch-draft .li-ic { background: rgba(14, 116, 144, .12); color: var(--accent); }
+.tch-draft h4 { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.tch-draft-actions { display: flex; align-items: center; gap: .5rem; margin-left: auto; white-space: nowrap; }
+
+/* Hoạt động cập nhật gần đây */
+.tch-act .li-ic { background: rgba(14, 116, 144, .12); color: var(--accent); }
+
+/* KPI học liệu: giá trị phụ gọn trong thẻ */
+.tch-kpi-note { margin-top: .25rem; font-size: .78rem; color: var(--muted); }
+
+@media (max-width: 520px) {
+  .tch-draft, .tch-act { flex-wrap: wrap; }
+  .tch-draft-actions {
+    margin-left: calc(34px + .8rem);
+    width: calc(100% - 34px - .8rem);
+    justify-content: space-between;
+  }
+  .tch-act .li-time { width: 100%; margin-left: calc(34px + .8rem); }
+}

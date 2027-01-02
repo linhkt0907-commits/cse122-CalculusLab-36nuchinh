@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Soạn bài giảng · CalculusLab</title>
   <base href="../../">
+  <title>Soạn bài giảng · CalculusLab</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/teacher.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/graph.js"></script>
 </head>
 <body data-page="lesson-editor">
   <div id="topbar"></div>
@@ -56,7 +59,7 @@
               <div class="field">
                 <label for="body">Nội dung bài giảng</label>
                 <textarea class="textarea" id="body" placeholder="Nhập đoạn văn giải thích (demo rút gọn 1 khối văn bản)."></textarea>
-                <span class="hint">Bản demo lưu 1 khối văn bản; khối công thức và đồ thị được bật bên dưới.</span>
+                <span class="hint">Khi sửa bài cũ, các khối công thức/ghi chú có sẵn được giữ nguyên; khối đồ thị bật ở bên dưới.</span>
               </div>
               <div class="card card-pad" style="background:var(--surface-2)">
                 <label class="check" style="font-weight:650">
@@ -83,6 +86,9 @@
             <div class="card-head">
               <h3>Danh sách bài giảng</h3>
               <div class="toolbar">
+                <select class="select" id="filterCourse" style="min-width:150px">
+                  <option value="all">Mọi môn học</option>
+                </select>
                 <select class="select" id="filterStatus" style="min-width:130px">
                   <option value="all">Mọi trạng thái</option>
                   <option value="published">Đã xuất bản</option>
@@ -110,5 +116,7 @@
       </div>
     </main>
   </div>
+
+  <script src="js/modules/teacher.js"></script>
 </body>
 </html>
