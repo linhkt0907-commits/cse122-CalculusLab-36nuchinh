@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Khóa học · CalculusLab</title>
   <base href="../../">
+  <title>Khóa học · CalculusLab</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
-  
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
 </head>
 <body data-page="courses">
   <div id="topbar"></div>
@@ -16,9 +18,7 @@
     <div class="container">
       <div class="page-head">
         <div>
-          <p class="eyebrow">Giáo trình số</p>
           <h1>Khóa học</h1>
-          <p>Chọn khóa phù hợp, xem đề cương (syllabus) và đăng ký tham gia.</p>
         </div>
         <div class="toolbar">
           <div class="search-wrap">
@@ -27,7 +27,6 @@
           <div class="row" id="statusFilter">
             <button class="chip active" data-filter="all" type="button">Tất cả</button>
             <button class="chip" data-filter="active" type="button">Đang mở</button>
-            <button class="chip" data-filter="archived" type="button">Lưu trữ</button>
           </div>
         </div>
       </div>
@@ -58,6 +57,6 @@
 
   <div id="footer"></div>
 
- 
+  <script src="js/modules/guest.js"></script>
 </body>
 </html>

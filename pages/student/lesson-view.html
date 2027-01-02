@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bài giảng · CalculusLab</title>
   <base href="../../">
+  <title>Bài giảng · CalculusLab</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
- 
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/graph.js"></script>
 </head>
 <body data-page="lesson-view">
   <div id="topbar"></div>
@@ -21,15 +24,18 @@
         <div class="skeleton" style="height:220px"></div>
       </div>
 
+      <!-- Các bước chọn Môn học → Chương → Bài học (StudyNav trong js/main.js) -->
+      <div id="picker" class="hidden"></div>
+
       <div id="content" class="hidden">
         <div class="row-between" style="margin-bottom:1rem">
           <div>
-            <p class="small muted" id="crumb" style="margin:0 0 .3rem"></p>
+            <p class="small muted study-crumb" id="crumb" style="margin:0 0 .3rem"></p>
             <h1 id="lessonTitle" style="margin:0"></h1>
             <div class="qmeta mt-1" id="lessonMeta"></div>
           </div>
           <div class="row">
-            <a class="btn btn-sm" href="courses.html">← Đề cương</a>
+            <a class="btn btn-sm" id="backList" href="#">← Danh sách bài</a>
           </div>
         </div>
 
@@ -68,6 +74,6 @@
     </main>
   </div>
 
- 
+  <script src="js/modules/student.js"></script>
 </body>
 </html>

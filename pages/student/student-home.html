@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../../">
+  <title>Trang chủ Sinh viên · CalculusLab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/guest-student.css">
+  <script src="js/modules/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</head>
+<body data-page="student-home">
+  <div id="topbar"></div>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main>
+      <!-- ===== Lời chào theo thời gian thực ===== -->
+      <section class="role-hero" aria-label="Lời chào">
+        <div class="role-hero-main">
+          <div>
+            <p class="eyebrow">Sinh viên · Tổng quan học tập</p>
+            <p class="role-hi" id="greetText">Chào bạn!</p>
+            <h1 class="role-name" id="userName">bạn</h1>
+            <p class="role-intro">
+              Chào mừng bạn trở lại lớp học. Xem nhanh tiến độ, bài học nên học tiếp
+              và hoạt động nộp bài gần đây của bạn.
+            </p>
+            <p class="role-date"><span id="dateIcon" aria-hidden="true"></span><span id="todayText">Đang tải ngày…</span></p>
+          </div>
+          <div class="role-hero-mark" aria-hidden="true">∫</div>
+        </div>
+      </section>
+
+      <!-- ===== Dữ liệu thực tế: KPI, tiếp tục học, hoạt động ===== -->
+      <div id="studentHome" class="stack">
+        <div class="grid grid-4">
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="skeleton card-sk"></div>
+          <div class="skeleton card-sk"></div>
+        </div>
+      </div>
+
+      <!-- ===== Truy cập nhanh ===== -->
+      <section class="role-section" aria-label="Truy cập nhanh">
+        <div class="role-section-head">
+          <div>
+            <p class="eyebrow">Truy cập nhanh</p>
+            <h2>Bạn muốn học gì hôm nay?</h2>
+          </div>
+        </div>
+        <div class="role-quick-grid">
+          <a class="role-quick-card" href="pages/student/lesson-view.html">
+            <span class="role-quick-ic" data-ic="book" aria-hidden="true"></span>
+            <h3>Bài giảng</h3>
+            <p>Đọc bài giảng có đồ thị tương tác và lời giải từng bước.</p>
+            <span class="role-quick-more">Mở bài giảng <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+          <a class="role-quick-card" href="pages/student/practice.html">
+            <span class="role-quick-ic" data-ic="pen" aria-hidden="true"></span>
+            <h3>Luyện tập</h3>
+            <p>Làm bài luyện tập trắc nghiệm và tự luận theo từng chủ đề.</p>
+            <span class="role-quick-more">Bắt đầu luyện tập <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+          <a class="role-quick-card" href="pages/student/exam-taking.html">
+            <span class="role-quick-ic" data-ic="clock" aria-hidden="true"></span>
+            <h3>Kiểm tra</h3>
+            <p>Làm bài kiểm tra có đồng hồ đếm ngược và xem kết quả ngay.</p>
+            <span class="role-quick-more">Vào phòng kiểm tra <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+          <a class="role-quick-card" href="pages/student/flashcards.html">
+            <span class="role-quick-ic" data-ic="layers" aria-hidden="true"></span>
+            <h3>Flashcard</h3>
+            <p>Lật thẻ công thức, đánh dấu đã thuộc và làm câu đố nhanh.</p>
+            <span class="role-quick-more">Ôn thẻ công thức <span data-ic="arrow" aria-hidden="true"></span></span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/modules/student.js"></script>
+</body>
+</html>
